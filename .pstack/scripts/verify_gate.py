@@ -25,6 +25,7 @@ import subprocess
 import sys
 import time
 from typing import Any, Sequence
+import warnings
 
 
 DEFAULT_PROTECTED_BRANCHES: frozenset[str] = frozenset({"main", "master"})
@@ -83,7 +84,7 @@ class GateReport:
         ]
         for check in self.checks:
             badge = "PASS" if check.passed else "FAIL"
-            safe_summary = check.summary.replace("|", "\|")
+            safe_summary = check.summary.replace("|", "\\|")
             lines.append(
                 f"| `{check.name}` | {badge} | {check.duration_sec:.2f}s "
                 f"| {safe_summary} |"
@@ -282,8 +283,15 @@ def check_lint_and_syntax(
     for py_file in py_files:
         try:
             source = py_file.read_text(encoding="utf-8")
-            compile(source, str(py_file), "exec")
-        except (SyntaxError, UnicodeDecodeError, OSError) as exc:
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", SyntaxWarning)
+                compile(source, str(py_file), "exec")
+        except (
+            SyntaxError,
+            SyntaxWarning,
+            UnicodeDecodeError,
+            OSError,
+        ) as exc:
             rel = py_file.relative_to(repo_root)
             syntax_errors.append(f"{rel}: {exc}")
 

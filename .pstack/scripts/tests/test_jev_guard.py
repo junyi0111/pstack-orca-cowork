@@ -49,7 +49,7 @@ class JevGuardTests(unittest.TestCase):
                             "safety_allow_threshold": 0.95,
                             "route_threshold": 0.90,
                         },
-                        "extra_deny_regexes": ["docker\s+system\s+prune"],
+                        "extra_deny_regexes": [r"docker\s+system\s+prune"],
                     }
                 ),
                 encoding="utf-8",

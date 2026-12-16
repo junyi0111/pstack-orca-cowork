@@ -182,6 +182,21 @@ class VerifyGateTests(unittest.TestCase):
             res = verify_gate.check_git_isolation(root, allow_main=False)
             self.assertFalse(res.passed)
 
+    def test_lint_fallback_fails_on_syntax_warning(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "bad_escape.py").write_text(
+                'x = "\\|"\n',
+                encoding="utf-8",
+            )
+            with mock.patch.object(
+                verify_gate.shutil,
+                "which",
+                return_value=None,
+            ):
+                res = verify_gate.check_lint_and_syntax(root)
+            self.assertFalse(res.passed)
+
 
 if __name__ == "__main__":
     unittest.main()
