@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "cascade_policy": {
+    "safety_allow_threshold": 0.92,
+    "route_threshold": 0.85
+  },
+  "http_timeout_seconds": 3.0,
+  "safe_command_prefixes": [
+    "pytest",
+    "python -m pytest",
+    "python -m unittest",
+    "ruff",
+    "flake8",
+    "git status",
+    "git diff",
+    "git log"
+  ],
+  "extra_deny_regexes": []
+}

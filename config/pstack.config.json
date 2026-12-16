@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "protected_branches": [
+    "main",
+    "master"
+  ],
+  "default_base_ref": "main",
+  "timeout_seconds": 120,
+  "strict_tdd": false,
+  "branch_prefixes": {
+    "feature": "feat/",
+    "bugfix": "fix/",
+    "prototype_dir": "sandbox/"
+  },
+  "playbooks": {
+    "bugfix": ".pstack/playbooks/bugfix.md",
+    "feature": ".pstack/playbooks/feature.md",
+    "investigation": ".pstack/playbooks/investigation.md",
+    "prototype": ".pstack/playbooks/prototype.md"
+  },
+  "principles_file": ".pstack/principles.md",
+  "test_command": null
+}

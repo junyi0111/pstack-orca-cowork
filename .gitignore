@@ -1,0 +1,6 @@
+# pstack & Orca local secrets / throwaway prototypes
+.env
+sandbox/
+
+# Python bytecode
+__pycache__/
