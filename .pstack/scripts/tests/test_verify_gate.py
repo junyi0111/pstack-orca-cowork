@@ -134,6 +134,28 @@ class VerifyGateTests(unittest.TestCase):
             )
             self.assertTrue(pass_res.passed)
 
+    def test_default_test_cmd_uses_pstack_scripts_tests(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".pstack" / "scripts" / "tests").mkdir(parents=True)
+            with mock.patch.object(
+                verify_gate.importlib.util,
+                "find_spec",
+                return_value=None,
+            ):
+                cmd = verify_gate._default_test_cmd(root)
+            self.assertEqual(
+                cmd,
+                [
+                    sys.executable,
+                    "-m",
+                    "unittest",
+                    "discover",
+                    "-s",
+                    ".pstack/scripts/tests",
+                ],
+            )
+
     def test_markdown_report_renders_table(self) -> None:
         report = verify_gate.GateReport(
             repo_root="/demo/repo",
