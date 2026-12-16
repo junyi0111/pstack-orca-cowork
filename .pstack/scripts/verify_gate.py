@@ -345,6 +345,15 @@ def _default_test_cmd(repo_root: Path) -> list[str]:
         return [sys.executable, "-m", "pytest", "-q"]
     if (repo_root / "tests").is_dir():
         return [sys.executable, "-m", "unittest", "discover", "-s", "tests"]
+    if (repo_root / ".pstack" / "scripts" / "tests").is_dir():
+        return [
+            sys.executable,
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            ".pstack/scripts/tests",
+        ]
     return [sys.executable, "-m", "unittest", "discover"]
 
 
