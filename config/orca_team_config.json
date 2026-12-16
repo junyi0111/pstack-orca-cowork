@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "architecture": "pstack-orca-cowork",
+  "group": {
+    "name": "pstack-cowork-rnd",
+    "description": "pstack-aligned multi-agent software engineering group: single-owner coupled coding, independent fan-out verification, and cross-vendor final review.",
+    "shared_rules": [
+      "Follow .pstack/principles.md and the assigned .pstack/playbooks/*.md.",
+      "Coupled production code has a single writer (@Core_Builder).",
+      "Every completion claim must include real execution output from .pstack/scripts/verify_gate.py --markdown.",
+      "Never commit directly to main/master; open Ready PRs for human merge."
+    ]
+  },
+  "bots": [
+    {
+      "id": "poteto_lead",
+      "mention": "@Poteto_Lead",
+      "display_name": "Poteto_Lead",
+      "role": "Router, Technical Architect, and Cross-Vendor Final Reviewer",
+      "model": "Claude Opus 5.5",
+      "thinking_level": "high",
+      "workspace": "local",
+      "permission_mode": "Full Access",
+      "soul_file": "orca_souls/01_poteto_lead_soul.md",
+      "connectors": [
+        "github"
+      ],
+      "can_write_production_code": false,
+      "handoff_targets": [
+        "@Core_Builder",
+        "@Probe_Verifier"
+      ]
+    },
+    {
+      "id": "core_builder",
+      "mention": "@Core_Builder",
+      "display_name": "Core_Builder",
+      "role": "Single-Owner Implementation Engineer (Coupled Code & TDD)",
+      "model": "Gemini 4 Neon",
+      "thinking_level": "high",
+      "workspace": "local",
+      "permission_mode": "Full Access",
+      "soul_file": "orca_souls/02_core_builder_soul.md",
+      "connectors": [
+        "github"
+      ],
+      "can_write_production_code": true,
+      "handoff_targets": [
+        "@Probe_Verifier",
+        "@Poteto_Lead"
+      ]
+    },
+    {
+      "id": "probe_verifier",
+      "mention": "@Probe_Verifier",
+      "display_name": "Probe_Verifier",
+      "role": "Read-Only Investigator, Independent Verifier, Prototyper, Anti-Slop",
+      "model": "Qwen4-30B",
+      "thinking_level": "medium",
+      "workspace": "local",
+      "permission_mode": "Scoped (Read / Test / sandbox only)",
+      "soul_file": "orca_souls/03_probe_verifier_soul.md",
+      "connectors": [
+        "github"
+      ],
+      "can_write_production_code": false,
+      "handoff_targets": [
+        "@Core_Builder",
+        "@Poteto_Lead"
+      ]
+    }
+  ],
+  "verification": {
+    "gate_script": ".pstack/scripts/verify_gate.py",
+    "guard_script": ".pstack/scripts/jev_guard.py",
+    "smoke_test_playbook": ".pstack/playbooks/investigation.md"
+  }
+}
